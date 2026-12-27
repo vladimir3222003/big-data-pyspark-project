@@ -12,10 +12,11 @@
 infrastructure_big_data/
 ├── infrastructure_big_data_project.ipynb  # основной ноутбук (60 ячеек)
 ├── metadata.csv                           # таблица метаданных (950 строк данных, 30 столбцов)
+├── requirements.txt                       # Python-зависимости проекта
 └── README.md                              # описание и инструкция по запуску
 ```
 
-Файла `requirements.txt` или других файлов зависимостей в папке нет. Также в ноутбуке не обрабатываются сами снимки (`filename` используется только как текстовое поле в таблице).
+Python-зависимости перечислены в `requirements.txt`. Также в ноутбуке не обрабатываются сами снимки (`filename` используется только как текстовое поле в таблице).
 
 ## 2. Используемые технологии
 
@@ -175,11 +176,12 @@ GPU не нужен ни для локального запуска, ни для
 
    Если PowerShell блокирует `Activate.ps1` из-за политики выполнения скриптов, можно активировать окружение из CMD командой `.venv\Scripts\activate.bat` или выполнить в PowerShell `Set-ExecutionPolicy -Scope Process Bypass` для текущего окна терминала.
 
-3. **Установите библиотеки.** Пакет `pyspark` сам по себе не устанавливает Pandas, поэтому `pandas`, `matplotlib` и `seaborn` указаны отдельно. `notebook` нужен для классического Jupyter в браузере, `ipykernel` — для работы ядра Python в Jupyter или в VS Code, `setuptools` — чтобы на Python 3.12+ не возникала ошибка `No module named 'distutils'` при работе с Pandas-выводом PySpark:
+3. **Установите библиотеки.** Основные зависимости собраны в `requirements.txt`: `pyspark==3.5.9`, `pandas`, `matplotlib`, `seaborn` и `setuptools` (чтобы на Python 3.12+ не возникала ошибка `No module named 'distutils'` при работе с Pandas-выводом PySpark). Пакет `pyspark` сам по себе Pandas не устанавливает. Пакеты `notebook` (классический Jupyter в браузере) и `ipykernel` (ядро Python в Jupyter или VS Code) устанавливаются дополнительно:
 
    ```bash
    python -m pip install --upgrade pip
-   pip install pyspark==3.5.9 pandas matplotlib seaborn notebook ipykernel setuptools
+   pip install -r requirements.txt
+   pip install notebook ipykernel
    ```
 
 4. **Обязательно поменяйте оба пути для локального запуска (CSV и Parquet).** В ноутбуке оставлены пути для Colab — просто скачать репозиторий и запустить ячейки без правки недостаточно:
